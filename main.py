@@ -21,6 +21,9 @@ def check(line):
         raise ValueError(f"line is {len(line)} characters, gate allows 1-280")
     if "\n" in line or line != line.strip():
         raise ValueError("line must be one trimmed line, no newlines")
+    # The brief asks for one sentence: exactly one full stop, at the end.
+    if not line.endswith(".") or line.count(".") != 1:
+        raise ValueError("line must be a single sentence ending in a full stop")
     return line
 
 
