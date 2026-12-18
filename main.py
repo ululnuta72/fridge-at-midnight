@@ -1,17 +1,17 @@
 """Write the midnight-fridge one-liner for the grader.
 
-The scene: opening the fridge at midnight "just to look" — and being
-caught. The leftovers stand in the fridge light like suspects in a
-police lineup, and every one of them points at the cheese.
+The scene: the quiet, guilty precision of opening the fridge at
+midnight, staged like a heist — except the thing being stolen is a
+decision the narrator made hours earlier at dinner.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "I opened the fridge at midnight 'just to look,' and the "
-    "leftovers, lit like a police lineup, all pointed at the "
-    "cheese I'd promised my doctor I'd never met."
+    "I opened the fridge at midnight like a burglar cracking a safe, "
+    "except the only thing I was stealing was a decision I'd made "
+    "at dinner."
 )
 
 
@@ -35,7 +35,7 @@ def main():
     target.write_text(line, encoding="utf-8")
     if target.read_text(encoding="utf-8") != line:
         raise ValueError("the written copy differs from the line")
-    print(f"fridge lineup: wrote {target} ({len(line)} characters)")
+    print(f"midnight heist: wrote {target} ({len(line)} characters)")
     return 0
 
 
